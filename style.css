@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700;800&display=swap');
+
+:root {
+    --primary-color: #FFC300; 
+    --secondary-color: #FF5733; 
+    --text-dark: #2c3e50;
+    --text-light: #fff;
+    --bg-light: #f4f6f9;
+    --success-color: #2ecc71;
+    --error-color: #e74c3c;
+    --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & General Layout */
+header {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.logo {
+    font-family: 'Bangers', cursive;
+    font-size: 3em;
+    letter-spacing: 2px;
+}
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--text-light);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    flex-grow: 1;
+}
+.screen {
+    display: none;
+    padding: 20px;
+}
+.screen.active {
+    display: block;
+}
+h2 {
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5em;
+}
+
+/* --- Menu Screen --- */
+.menu-info {
+    text-align: center;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #555;
+}
+.menu-buttons-grid {
+    text-align: center;
+}
+.menu-btn {
+    padding: 20px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.5em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    box-shadow: 0 6px 15px rgba(255, 87, 51, 0.4);
+    text-align: center;
+}
+.menu-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 195, 0, 0.6);
+}
+
+/* --- Countdown Screen --- */
+#countdownScreen {
+    text-align: center;
+}
+.image-container-prep {
+    max-width: 500px;
+    margin: 20px auto 40px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+#prepRecipeImage {
+    width: 100%;
+    min-height: 250px;
+    background-size: cover;
+    background-position: center;
+    background-color: #eee;
+    border-radius: 15px;
+}
+.prep-title {
+    font-family: 'Bangers', cursive;
+    font-size: 3em;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+.countdown-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    margin: 30px auto;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    color: var(--text-light);
+    font-family: 'Bangers', cursive;
+    font-size: 5em;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.7);
+    animation: scale-in 1s infinite alternate;
+}
+@keyframes scale-in {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Image Classes (Placeholder) */
+.pizza { background-image: url('https://via.placeholder.com/400x250/FF5733/FFFFFF?text=PIZZA'); } 
+.bread { background-image: url('https://via.placeholder.com/400x250/FFC300/333333?text=BREAD'); }
+.burger { background-image: url('https://via.placeholder.com/400x250/A4C639/FFFFFF?text=BURGER'); }
+.salad { background-image: url('https://via.placeholder.com/400x250/3498db/FFFFFF?text=SALAD'); }
+
+
+/* --- Game Screen --- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 3px dashed var(--primary-color);
+    padding-bottom: 15px;
+}
+.timer-box, .score-box {
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 10px;
+    background-color: var(--bg-light);
+    border: 2px solid var(--primary-color);
+    transition: all 0.3s;
+}
+.timer-box.critical {
+    border-color: var(--error-color) !important;
+    color: var(--error-color);
+    animation: pulse 1s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+#recipeTitle {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5em;
+    color: var(--secondary-color);
+}
+.game-content {
+    display: flex;
+    gap: 30px;
+}
+.image-container { 
+    display: none; 
+}
+.ingredient-area {
+    flex: 1;
+    max-width: 100%; 
+}
+.bahan-list {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.bahan-item {
+    background-color: var(--error-color);
+    color: var(--text-light);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.5s ease;
+}
+.bahan-item.correct {
+    background-color: var(--success-color);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+#typingInput {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: 3px solid var(--secondary-color);
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+#typingInput:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(255, 195, 0, 0.5);
+    outline: none;
+}
+#typingInput:disabled {
+    background-color: #eee;
+    cursor: not-allowed;
+}
+
+/* --- Result Screen --- */
+#resultScreen .final-score {
+    font-family: 'Bangers', cursive;
+    font-size: 6em;
+    color: var(--primary-color);
+    margin: 20px auto;
+    width: fit-content;
+    padding: 0 30px;
+    border-bottom: 5px solid var(--secondary-color);
+}
+.message.win { color: var(--success-color); }
+.message.lose { color: var(--error-color); }
+
+.primary-btn {
+    display: block;
+    width: 250px;
+    margin: 30px auto 0;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto;
+    background-color: #e0e0e0;
+    color: var(--text-dark);
+}
+
+/* Media Queries (Responsive) */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2em;
+    }
+    .container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .timer-box, .score-box {
+        width: 100%;
+        text-align: center;
+    }
+    .menu-btn {
+        width: 100%;
+    }
+    .countdown-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 4em;
+    }
+}

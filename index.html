@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Put The Ingredient! - Typing Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">Put The Ingredient! 🔪</div>
+    </header>
+
+    <main class="container">
+        <section id="menuScreen" class="screen active">
+            <h2>Test Your Recipe Speed!</h2>
+            <div class="menu-info">
+                <p>You have 30 seconds to type ALL ingredients for a RANDOM selected recipe.</p>
+                <p>Press the button below to start!</p>
+            </div>
+            
+            <div class="menu-buttons-grid">
+                <button id="startButton" class="menu-btn primary-btn">
+                    Start Game!
+                </button>
+            </div>
+        </section>
+
+        <section id="countdownScreen" class="screen">
+            <div class="image-container-prep">
+                 <div id="prepRecipeImage"></div>
+            </div>
+            <h3 id="prepRecipeTitle" class="prep-title"></h3>
+            <div id="countdownDisplay" class="countdown-circle">3</div>
+        </section>
+
+        <section id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="timer-box">
+                    ⏳ Time: <span id="timerDisplay">30</span>s
+                </div>
+                <h3 id="recipeTitle"></h3>
+                <div class="score-box">
+                    🔥 Correct: <span id="correctCount">0</span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="ingredient-area">
+                    <h4>Required Ingredients:</h4>
+                    <div id="ingredientList" class="bahan-list">
+                        </div>
+                </div>
+            </div>
+            
+            <input type="text" id="typingInput" placeholder="Type ingredient name here..." autofocus disabled>
+            <p class="hint">Press **Enter** after typing an ingredient name.</p>
+        </section>
+
+        <section id="resultScreen" class="screen">
+            <h2 id="resultTitle"></h2>
+            <div class="result-details">
+                <p>Total Ingredients Successfully Entered:</p>
+                <div class="final-score" id="finalCorrectCount">0</div>
+                <p class="message" id="resultMessage"></p>
+            </div>
+            <button id="playAgainBtn" class="primary-btn">Play Again!</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Put The Ingredient!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
